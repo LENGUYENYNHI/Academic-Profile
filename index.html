@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Cá Nhân - Lê Nguyễn Ý Nhi</title>
+    <style>
+        /* Tông màu dịu nhẹ đặc trưng của nhà nghiên cứu lúa */
+        :root {
+            --primary-color: #4f772d; /* Xanh lá lúa đậm */
+            --secondary-color: #90a955; /* Xanh lá mạ dịu nhẹ */
+            --light-green: #ecf3e4; /* Màu nền lúa non nhạt */
+            --rice-yellow: #f4f1de; /* Vàng hạt lúa chín dịu */
+            --accent-color: #31572c; /* Xanh lá đậm tạo điểm nhấn */
+            --text-color: #2b2d42;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--rice-yellow);
+            padding-bottom: 50px;
+        }
+
+        /* Đầu trang & Menu Điều Hướng */
+        header {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 20px 10px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            padding: 8px 15px;
+            background-color: var(--secondary-color);
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        /* Khung chứa các mục */
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+
+        /* Đóng khung viền riêng biệt cho từng mục */
+        .section-box {
+            background-color: #ffffff;
+            border: 3px solid var(--secondary-color);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            scroll-margin-top: 130px; /* Tạo khoảng trống khi click từ menu */
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            font-size: 20px;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Bố cục Thông tin liên hệ */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media (min-width: 600px) {
+            .info-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .info-item {
+            font-size: 16px;
+        }
+
+        .info-item strong {
+            color: var(--accent-color);
+        }
+
+        /* Danh sách kinh nghiệm, học vấn */
+        .timeline-item {
+            border-left: 3px solid var(--secondary-color);
+            padding-left: 15px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            width: 11px;
+            height: 11px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            position: absolute;
+            left: -7px;
+            top: 6px;
+        }
+
+        .timeline-title {
+            font-size: 17px;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .timeline-sub {
+            font-style: italic;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .timeline-desc {
+            font-size: 15px;
+            margin-top: 5px;
+            padding-left: 10px;
+        }
+
+        /* Các khối danh sách kỹ năng, chứng chỉ */
+        .list-items {
+            list-style-type: none;
+        }
+
+        .list-items li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .list-items li::before {
+            content: '🌱';
+            position: absolute;
+            left: 0;
+            top: 1px;
+        }
+
+        /* Thư viện hình ảnh phù hợp theo từng mục */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .gallery-item {
+            border: 2px solid var(--light-green);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+            background-color: #fff;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Cuối trang */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--accent-color);
+            color: #fff;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ĐẦU TRANG & THANH MENU ĐIỀU HƯỚNG BẤM COI CHO DỄ -->
+    <header>
+        <h1>LÊ NGUYỄN Ý NHI</h1>
+        <p style="margin-bottom: 12px; font-style: italic; font-size: 15px;">Nghiên cứu viên Viện Lúa Đồng Bằng Sông Cửu Long</p>
+        <nav>
+            <a href="#thong-tin">Thông Tin</a>
+            <a href="#hoc-van">Học Vấn</a>
+            <a href="#kinh-nghiem">Kinh Nghiệm</a>
+            <a href="#chung-chi">Chứng Chỉ</a>
+            <a href="#ky-nang">Kỹ Năng & Hoạt Động</a>
+            <a href="#so-thich">Sở Thích</a>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <!-- MỤC 1: THÔNG TIN LIÊN HỆ -->
+        <div id="thong-tin" class="section-box">
+            <h2 class="section-title">🌾 Thông Tin Liên Hệ</h2>
+            <div class="info-grid">
+                <div class="info-item"><strong>Họ và tên:</strong> LÊ NGUYỄN Ý NHI</div>
+                <div class="info-item"><strong>Ngày sinh:</strong> 08/07/1998</div>
+                <div class="info-item"><strong>Số điện thoại:</strong> 0907914659</div>
+                <div class="info-item"><strong>Email:</strong> nhib1604340@gmail.com</div>
+                <div class="info-item" style="grid-column: 1 / -1;"><strong>Địa chỉ:</strong> Ô Môn - Cần Thơ</div>
+            </div>
+            
+            <!-- Ảnh cá nhân tại hoạt động liên quan đến đơn vị nghiên cứu lúa -->
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="565686264_2712689429062776_8622678356814568540_n.jpg" alt="Lê Nguyễn Ý Nhi tại Viện Lúa ĐBSCL">
+                </div>
+            </div>
+        </div>
+
+        <!-- MỤC 2: HỌC VẤN -->
+        <div id="hoc-van" class="section-box">
+            <h2 class="section-title">🎓 Học Vấn</h2>
+            <div class="timeline-item">
+                <div class="timeline-title">TRÌNH ĐỘ: KỸ SƯ</div>
+                <div class="timeline-sub">Trường đào tạo: Đại Học Cần Thơ | Thời gian học: 05/2016 - 03/2020</div>
+                <div class="timeline-desc"><strong>Xếp loại:</strong> Giỏi</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-title">SAU ĐẠI HỌC</div>
+                <div class="timeline-sub">K33 - Đại học Cần Thơ</div>
+            </div>
+
+            <!-- Ảnh lễ tốt nghiệp nhận bằng Kỹ sư -->
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="123560366_1343319989333067_1698266061329836228_n.jpg" alt="Lễ tốt nghiệp Đại học Cần Thơ">
+                </div>
+            </div>
+        </div>
+
+        <!-- MỤC 3: KINH NGHIỆM LÀM VIỆC -->
+        <div id="kinh-nghiem" class="section-box">
+            <h2 class="section-title">💼 Kinh Nghiệm Làm Việc</h2>
+            
+            <div class="timeline-item">
+                <div class="timeline-title">NGHIÊN CỨU VIÊN</div>
+                <div class="timeline-sub">Viện Lúa Đồng Bằng Sông Cửu Long | 12/2023 - nay</div>
+                <div class="timeline-desc">
+                    * Nghiên cứu, thực hiện các đề tài dự án về nông nghiệp.<br>
+                    * Đề xuất các phương pháp, kỹ thuật mới và thực hiện với quy mô thí nghiệm, mô hình.<br>
+                    * Tập huấn chuyển giao công nghệ mới cho nông dân.
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-title">NHÂN VIÊN MARKETING THU NGÂN</div>
+                <div class="timeline-sub">CN Liên Hiệp HTX Thương Mại HCM - Co.opmart Bình Thủy | 05/2022 - 04/2023</div>
+                <div class="timeline-desc">
+                    * Thiết kế, xây dựng kênh bán hàng online, quản lý và theo dõi các chương trình quảng cáo.<br>
+                    * Tính tiền ở két, hoàn thiện sổ sách thu chi theo ngày.
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-title">KẾ TOÁN NỘI BỘ</div>
+                <div class="timeline-sub">Công ty vận chuyển Tô Châu | 02/2021 - 08/2021</div>
+                <div class="timeline-desc">
+                    * Xử lý đơn hàng, kết toán tiền theo yêu cầu cơ quan.
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-title">NHÂN VIÊN CẢI TIẾN</div>
+                <div class="timeline-sub">Công ty TNHH Bình Tiên (Biti's) | 11/2020 - 05/2021</div>
+                <div class="timeline-desc">
+                    * Thiết kế, bố trí máy móc thiết bị.<br>
+                    * Đào tạo nhân viên, theo dõi hỗ trợ kỹ thuật.<br>
+                    * Xử lý khi xuất hiện tình huống trong quá trình sản xuất.
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-title">NHÂN VIÊN BÁN HÀNG</div>
+                <div class="timeline-sub">Cửa hàng vật tư nông nghiệp 10-3 | 02/2020 - 05/2020</div>
+                <div class="timeline-desc">
+                    * Quản lý cửa hàng. Nhập - xuất hàng. Xử lý đơn hàng.<br>
+                    * Bán hàng trực tiếp, Kết toán theo ngày, tuần, tháng và quý.
+                </div>
+            </div>
+
+            <!-- Ảnh tập thể hoạt động Công đoàn tại Viện Lúa -->
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="500990612_2577063785958675_6221298110546019551_n.jpg" alt="Hoạt động tại Công đoàn Viện Lúa">
+                </div>
+            </div>
+        </div>
+
+        <!-- MỤC 4: CHỨNG CHỈ -->
+        <div id="chung-chi" class="section-box">
+            <h2 class="section-title">📜 Chứng Chỉ</h2>
+            <ul class="list-items">
+                <li>Chứng chỉ Anh văn Vtep: B1</li>
+                <li>Chứng chỉ kế toán doanh nghiệp - khai báo thuế</li>
+                <li>Chứng chỉ ứng dụng tin học cơ bản</li>
+            </ul>
+        </div>
+
+        <!-- MỤC 5: KỸ NĂNG VÀ HOẠT ĐỘNG -->
+        <div id="ky-nang" class="section-box">
+            <h2 class="section-title">⚡ Kỹ Năng & Hoạt Động</h2>
+            <ul class="list-items">
+                <li>Thành viên đoàn Thanh niên Đoàn khoa, thành viên câu lạc bộ hiến máu đoàn khoa.</li>
+                <li>Là ban cán sự trong suốt quá trình học tập.</li>
+                <li>Có khả năng thuyết minh làm việc nhóm.</li>
+                <li>Có thể dịch thuật tài liệu tiếng Anh.</li>
+                <li>Có khả năng sử dụng tiếng Pháp cấp sơ cấp.</li>
+            </ul>
+        </div>
+
+        <!-- MỤC 6: SỞ THÍCH -->
+        <div id="so-thich" class="section-box">
+            <h2 class="section-title">🎨 Sở Thích</h2>
+            <ul class="list-items" style="margin-bottom: 20px;">
+                <li><strong>Du lịch:</strong> Khám phá danh lam thắng cảnh và thiên nhiên.</li>
+                <li><strong>Vẽ:</strong> Vẽ tranh nghệ thuật, khắc chữ thư pháp nghệ thuật trên nông sản.</li>
+            </ul>
+            
+            <!-- Bộ ảnh thể hiện các sở thích vẽ nghệ thuật và du lịch -->
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="486849882_2513339548997766_2135488034200053211_n.jpg" alt="Sở thích vẽ tranh">
+                </div>
+                <div class="gallery-item">
+                    <img src="634184106_2821715458160172_1703269701508064505_n.jpg" alt="Sở thích nghệ thuật khắc dưa hấu">
+                </div>
+                <div class="gallery-item">
+                    <img src="722859721_2936375630027487_6094817368681329068_n.jpg" alt="Du lịch cùng người thân bạn bè">
+                </div>
+                <div class="gallery-item">
+                    <img src="485308128_2507848076213580_615907368021245916_n.jpg" alt="Du lịch trải nghiệm">
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CUỐI TRANG -->
+    <footer>
+        <p>© 2026 Bản quyền thuộc về Lê Nguyễn Ý Nhi - Viện Lúa Đồng Bằng Sông Cửu Long</p>
+    </footer>
+
+</body>
+</html>
